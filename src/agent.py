@@ -100,7 +100,7 @@ class InboxAgent:
                         ". Folgende Termine sind möglich: " + fmt_slots(actions, "de") + "."),
             "rental_application": "vielen Dank für Ihre Anfrage. " + facts,
             "repair": "vielen Dank für Ihre Meldung. Wir haben ein Ticket angelegt und melden uns innerhalb von zwei Werktagen mit einem Termin für den Handwerksbetrieb.",
-            "emergency": "bei Notfällen rufen Sie bitte sofort unseren 24/7-Notdienst unter 01 234 5678 an; bei Gasgeruch zuerst die Feuerwehr (122). Wir haben Ihre Meldung als dringend weitergeleitet.",
+            "emergency": "bei akuter Gefahr verständigen Sie bitte sofort den örtlichen Notruf. Bei Gasgeruch verlassen Sie das Gebäude und verständigen Sie den Notruf von einem sicheren Ort aus. Wir haben Ihre Meldung als dringend weitergeleitet.",
             "valuation": "vielen Dank für Ihre Anfrage. " + facts,
             "termination": "vielen Dank für Ihre Nachricht. " + facts + " Eine Kollegin meldet sich zur Bestätigung.",
             "complaint": "vielen Dank für Ihre Nachricht und entschuldigen Sie die Unannehmlichkeiten. Eine verantwortliche Person meldet sich persönlich bei Ihnen.",
