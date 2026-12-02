@@ -1,0 +1,31 @@
+{
+  "name": "AI Inbox Agent – Gmail → agent → review or draft",
+  "nodes": [
+    {"parameters": {"pollTimes": {"item": [{"mode": "everyX", "value": 5, "unit": "minutes"}]}, "filters": {"labelIds": ["INBOX"], "readStatus": "unread"}},
+     "name": "New e-mail", "type": "n8n-nodes-base.gmailTrigger", "typeVersion": 1.2, "position": [0, 0]},
+    {"parameters": {"method": "POST", "url": "={{ $env.AGENT_URL }}/inbound", "sendHeaders": true,
+       "headerParameters": {"parameters": [{"name": "X-Webhook-Secret", "value": "={{ $env.WEBHOOK_SECRET }}"}]},
+       "sendBody": true, "specifyBody": "json",
+       "jsonBody": "={{ { id: $json.id, sender: $json.from.value[0].address, subject: $json.subject, body: $json.text } }}"},
+     "name": "Call agent", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": [220, 0]},
+    {"parameters": {"conditions": {"conditions": [{"leftValue": "={{ $json.intent }}", "rightValue": "spam", "operator": {"type": "string", "operation": "equals"}}]}},
+     "name": "Spam?", "type": "n8n-nodes-base.if", "typeVersion": 2, "position": [440, 0]},
+    {"parameters": {"operation": "addLabels", "messageId": "={{ $('New e-mail').item.json.id }}", "labelIds": ["SPAM"]},
+     "name": "Label spam", "type": "n8n-nodes-base.gmail", "typeVersion": 2.1, "position": [660, -120]},
+    {"parameters": {"conditions": {"conditions": [{"leftValue": "={{ $json.needs_review }}", "rightValue": true, "operator": {"type": "boolean", "operation": "true"}}]}},
+     "name": "Needs a person?", "type": "n8n-nodes-base.if", "typeVersion": 2, "position": [660, 80]},
+    {"parameters": {"channel": "#inbox-review",
+       "text": "={{ ($json.intent === 'emergency' ? '🚨 NOTFALL ' : '') + 'Review: ' + $json.intent + ' – ' + $json.review_reason + '\\nDraft:\\n' + $json.reply_draft }}"},
+     "name": "Slack: review queue", "type": "n8n-nodes-base.slack", "typeVersion": 2.2, "position": [880, 0]},
+    {"parameters": {"resource": "draft", "subject": "=Re: {{ $('New e-mail').item.json.subject }}", "message": "={{ $json.reply_draft }}",
+       "options": {"threadId": "={{ $('New e-mail').item.json.threadId }}"}},
+     "name": "Gmail: create draft", "type": "n8n-nodes-base.gmail", "typeVersion": 2.1, "position": [880, 160]}
+  ],
+  "connections": {
+    "New e-mail": {"main": [[{"node": "Call agent", "type": "main", "index": 0}]]},
+    "Call agent": {"main": [[{"node": "Spam?", "type": "main", "index": 0}]]},
+    "Spam?": {"main": [[{"node": "Label spam", "type": "main", "index": 0}], [{"node": "Needs a person?", "type": "main", "index": 0}]]},
+    "Needs a person?": {"main": [[{"node": "Slack: review queue", "type": "main", "index": 0}], [{"node": "Gmail: create draft", "type": "main", "index": 0}]]}
+  },
+  "settings": {"executionOrder": "v1"}
+}

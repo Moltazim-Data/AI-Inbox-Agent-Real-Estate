@@ -1,0 +1,56 @@
+{
+  "emails": 40,
+  "mode": "offline",
+  "intent_accuracy": 0.975,
+  "object_id_accuracy": 1.0,
+  "phone_accuracy": 1.0,
+  "emergency_recall": 1.0,
+  "human_review_rate": 0.325,
+  "auto_ready_drafts": 24,
+  "per_intent": {
+    "complaint": {
+      "n": 4,
+      "correct": 4
+    },
+    "emergency": {
+      "n": 3,
+      "correct": 3
+    },
+    "rental_application": {
+      "n": 7,
+      "correct": 7
+    },
+    "repair": {
+      "n": 6,
+      "correct": 6
+    },
+    "spam": {
+      "n": 3,
+      "correct": 3
+    },
+    "termination": {
+      "n": 4,
+      "correct": 3
+    },
+    "valuation": {
+      "n": 6,
+      "correct": 6
+    },
+    "viewing": {
+      "n": 7,
+      "correct": 7
+    }
+  },
+  "errors": [
+    {
+      "id": "M026",
+      "true": "termination",
+      "pred": "viewing",
+      "conf": 0.55,
+      "obj_ok": true,
+      "phone_ok": true,
+      "review": true,
+      "mode": "offline"
+    }
+  ]
+}
