@@ -25,7 +25,7 @@ def test_extraction():
 def test_emergency_always_escalated_and_reviewed():
     r = agent.handle(mail("Rohr gebrochen, Wasser überall! Neubaugasse 8 Top 3"))
     assert r.intent == "emergency" and r.needs_review
-    assert r.actions[0]["tool"] == "escalate" and "01 234 5678" in r.reply_draft
+    assert r.actions[0]["tool"] == "escalate" and "01 234 5678" not in r.reply_draft and "örtlichen Notruf" in r.reply_draft
 
 
 def test_viewing_gets_slots_on_weekdays_only():
