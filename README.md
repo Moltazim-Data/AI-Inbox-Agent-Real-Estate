@@ -1,5 +1,7 @@
 # AI Inbox Agent – Real Estate (RAG · Tools · Human in the loop)
 
+[![tests](https://github.com/Moltazim-Data/ai-inbox-agent-real-estate/actions/workflows/tests.yml/badge.svg)](https://github.com/Moltazim-Data/ai-inbox-agent-real-estate/actions/workflows/tests.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+
 > Practice project: an AI agent for the inbox of a real-estate agency and property manager (fictional *Wohnwerk Immobilien*, Vienna). It **classifies** incoming e-mails, **extracts** the key data, **answers from a knowledge base (RAG)**, **acts with tools** (CRM lead, viewing slots, repair ticket, escalation) and decides when a **person must review**. It runs behind a **webhook API** and is connected to Gmail with **n8n**.
 
 Runs **offline** (rules + TF-IDF retrieval, no API key) or with an **LLM** (OpenAI or Anthropic) – same pipeline, switch with one environment variable.
@@ -30,6 +32,8 @@ flowchart LR
 Full results: [`eval/results.md`](eval/results.md) · example inputs and outputs: [`docs/examples.md`](docs/examples.md)
 
 ⚠️ **Honest limits:** the rules and the test e-mails are both sample data, so 97.5 % shows the pipeline works – not real-world accuracy. The one error (M026: *"zum nächstmöglichen **Termin**"* → classified as viewing instead of termination) still reached a person because information was missing. For production: LLM mode, evaluated on real, anonymised e-mails.
+
+![Intent accuracy per class](eval/results.png)
 
 ## Contents
 | Folder | Content |
@@ -64,6 +68,9 @@ With an LLM: copy `.env.example` → set `LLM_PROVIDER=openai` (or `anthropic`) 
 - **AI disclosure in every reply** (EU AI Act Art. 50), checked by a test.
 
 **Tech:** Python · scikit-learn (TF-IDF) · FastAPI · OpenAI / Anthropic API · n8n · SQLite · pytest
+
+## License
+MIT – see [LICENSE](LICENSE). Sample data only.
 
 ---
 
