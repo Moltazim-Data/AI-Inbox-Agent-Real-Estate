@@ -1,6 +1,6 @@
 # AI Inbox Agent – Real Estate (RAG · Tools · Human in the loop)
 
-[![tests](https://github.com/Moltazim-Data/ai-inbox-agent-real-estate/actions/workflows/tests.yml/badge.svg)](https://github.com/Moltazim-Data/ai-inbox-agent-real-estate/actions/workflows/tests.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+[![tests](https://github.com/Moltazim-Data/AI-Inbox-Agent-Real-Estate/actions/workflows/tests.yml/badge.svg)](https://github.com/Moltazim-Data/AI-Inbox-Agent-Real-Estate/actions/workflows/tests.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 > Practice project: an AI agent for the inbox of a real-estate agency and property manager (fictional *Wohnwerk Immobilien*, Vienna). It **classifies** incoming e-mails, **extracts** the key data, **answers from a knowledge base (RAG)**, **acts with tools** (CRM lead, viewing slots, repair ticket, escalation) and decides when a **person must review**. It runs behind a **webhook API** and is connected to Gmail with **n8n**.
 
